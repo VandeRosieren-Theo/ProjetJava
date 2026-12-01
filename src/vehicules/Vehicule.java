@@ -75,7 +75,7 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     public void setMarque(String marque) {this.marque = marque;}
     public void setModele(String modele) {this.modele = modele;}
-    public void setEtat (EtatVehicule etat) {this.etat = etat;}
+    public void setEtat(EtatVehicule etat) {this.etat = etat;}
     public void setKilometrage(int km) {
         if (km >= 0) kilometrage = km;
         else System.out.println("Err: kilometrage négatif");
@@ -111,7 +111,7 @@ public abstract class Vehicule implements Assurable, Reservable {
     public abstract String getCategorie();
 
     protected void journaliser(String action){
-        System.out.println("[LOG]\n" + "catégorie immatriculation : action » \n" + "sur la console ");
+        System.out.println("[LOG] catégorie immatriculation : " + action);
     }
     public double getFranchise() {
         return franchise;

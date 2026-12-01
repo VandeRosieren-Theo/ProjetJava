@@ -1,6 +1,8 @@
 package vehicules;
 
-public class Voiture extends  Vehicule {
+import interfaces.Maintenable;
+
+public class Voiture extends Vehicule implements Maintenable {
 
     private int nombrePlaces;
     private String typeCarburant;
@@ -31,5 +33,24 @@ public class Voiture extends  Vehicule {
         if (nbJours >= 7)
             return tarifJournalier * nbJours * 0.90;
         return tarifJournalier * nbJours;
+    }
+    private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
+
+    @Override
+    public boolean necessiteEntretien() {
+        return kilometrage >= kmProchainEntretien;
+    }
+
+    @Override
+    public void planifierEntretien(int km) {
+        kmProchainEntretien = km;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        setEtat(EtatVehicule.EN_MAINTENANCE);
+        journaliser("entretien effectué à " + kilometrage + " km");
+        kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        setEtat(EtatVehicule.DISPONIBLE);
     }
 }
