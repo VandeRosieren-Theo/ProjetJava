@@ -14,7 +14,7 @@ public class ContratLocation {
 
 
     public ContratLocation(Client c, Vehicule v, int dateDebut, int dureeJours){
-            
+
     }
 
 
@@ -27,6 +27,8 @@ public class ContratLocation {
 
     }
 
-
+    public double remiseClient() {
+        return vehicule.calculerTarifLocation(dureeJours) * (1 - client.calculerRemise());
+    }
 
 }

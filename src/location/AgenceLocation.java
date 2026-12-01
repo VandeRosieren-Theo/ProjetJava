@@ -6,11 +6,12 @@ import vehicules.Vehicule;
 
 public class AgenceLocation {
 
-    private Client client;
-    private Vehicule vehicule;
-    private int dureeJours;
 
-    public double remiseClient() {
-        return vehicule.calculerTarifLocation(dureeJours) * (1 - client.calculerRemise());
-    }
+
+    private Vehicule[] flotte;
+    private Client[] clients;
+    private ContratLocation[] contrats;
+    private int nbVehicules, nbClients, nbContrats;
+
+
 }

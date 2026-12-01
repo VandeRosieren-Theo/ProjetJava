@@ -1,5 +1,6 @@
 package test;
 
+import interfaces.Maintenable;
 import vehicules.Vehicule;
 import vehicules.Voiture;
 import vehicules.Moto;
@@ -35,6 +36,7 @@ public class TestVehicules {
                 new VehiculeLuxe("AA-444-BB","Mercedes","Classe S",250.0,4,"Essence",true,
                         true, new String[]{"WiFi","Bar"})
         };
+
         for (Vehicule v : flotte) {
             System.out.println(v);
             if (v instanceof Moto) {
@@ -42,5 +44,13 @@ public class TestVehicules {
                 System.out.println("Permis A2/A requis : " + m.necessitePermisA2OuA());
             }
             }
+        for (Vehicule v : flotte) {
+            if (v instanceof Maintenable) {
+                Maintenable m = (Maintenable) v;
+                if (m.necessiteEntretien()) {
+                    System.out.println("Entretien requis : " + v);
+                }
+            }
         }
+}
 }
