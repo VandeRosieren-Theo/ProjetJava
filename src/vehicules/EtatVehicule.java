@@ -1,7 +1,7 @@
 package vehicules;
 
 public enum EtatVehicule {
-    DISPONIBLE, LOUE, MAINTENANCE
-
-
+    DISPONIBLE,
+    LOUE,
+    EN_MAINTENANCE
 }

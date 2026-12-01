@@ -9,7 +9,7 @@ public abstract class Vehicule {
     protected String modele;
     protected int kilometrage;
     protected double tarifJournalier;
-    protected EtatVehicule etat ;
+    protected boolean disponible;
 
     protected static int compteurVehicules;
     public static final String DEVISE = "EUR";
@@ -17,7 +17,7 @@ public abstract class Vehicule {
     public Vehicule() {
         immatriculation = "N/A";
         marque = "N/A";
-        etat = EtatVehicule.DISPONIBLE;
+        disponible = true;
         kilometrage = 0;
         tarifJournalier = 0.0;
         compteurVehicules++;
@@ -39,7 +39,7 @@ public abstract class Vehicule {
         modele = v.modele;
         tarifJournalier = v.tarifJournalier;
         kilometrage = v.kilometrage;
-        this.etat = v.etat;
+        disponible = v.disponible;
         compteurVehicules++;
         System.out.println("Constructeur de copie appelé");
     }
@@ -49,7 +49,7 @@ public abstract class Vehicule {
     }
 
     public void afficherInfos() {
-        System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", etat=" + etat + "}");
+        System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", disponible=" + disponible + "}");
     }
 
     public String getImmatriculation() {return immatriculation;}
@@ -57,12 +57,12 @@ public abstract class Vehicule {
     public String getModele() {return modele;}
     public int getKilometrage() {return kilometrage;}
     public double getTarifJournalier() {return tarifJournalier;}
-    public boolean isDisponible() { return etat == EtatVehicule.DISPONIBLE; }
+    public boolean getDisponible() {return disponible;}
     public static int getCompteurVehicules() {return compteurVehicules;}
 
     public void setMarque(String marque) {this.marque = marque;}
     public void setModele(String modele) {this.modele = modele;}
-    public void setEtat(EtatVehicule etat) {if (etat != null) {this.etat = etat;}}
+    public void setDisponible(boolean dispo) {disponible = dispo;}
     public void setKilometrage(int km) {
         if (km >= 0) kilometrage = km;
         else System.out.println("Err: kilometrage négatif");
@@ -75,7 +75,8 @@ public abstract class Vehicule {
     @Override
     public String toString() {
         return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
-                immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE, etat);
+                immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
+                disponible ? "DISPONIBLE" : "INDISPONIBLE");
     }
 
     @Override
