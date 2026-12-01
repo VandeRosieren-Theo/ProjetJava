@@ -14,4 +14,14 @@ public class Utilitaire extends Vehicule {
     public boolean peutTransporter(double poidsKg) {
         return poidsKg <= capaciteCharge;
     }
+
+    @Override
+    public String getCategorie() {
+        return "Utilitaire";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return tarifJournalier * nbJours +  20;
+    }
 }

@@ -10,4 +10,24 @@ public class VehiculeLuxe extends Voiture {
         chauffeurInclus = chauffeur;
         this.options = options;
     }
+
+
+    @Override
+    public String getCategorie() {
+        return "Utilitaire";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        double tarifVoiture = tarifJournalier * nbJours * 1.5;
+
+        if (nbJours >= 7) {
+            tarifVoiture *= 0.90;
+        }
+        if (chauffeurInclus){
+            tarifVoiture += 80 * nbJours;
+        }
+
+        return tarifVoiture;
+    }
 }

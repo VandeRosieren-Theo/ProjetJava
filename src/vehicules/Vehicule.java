@@ -2,7 +2,7 @@ package vehicules;
 
 import java.util.Objects;
 
-public class Vehicule {
+public abstract class Vehicule {
 
     protected String immatriculation;
     protected String marque;
@@ -90,5 +90,13 @@ public class Vehicule {
     @Override
     public int hashCode() {
         return Objects.hash(immatriculation);
+    }
+
+    public abstract double calculerTarifLocation(int nbJours);
+
+    public abstract String getCategorie();
+
+    protected void journaliser(String action){
+        System.out.println("[LOG]\n" + "catégorie immatriculation : action » \n" + "sur la console ");
     }
 }
