@@ -6,4 +6,7 @@ public interface Assurable {
     double calculerPrimeAssurance();
     boolean estAssure();
     void souscrireAssurance(double montantFranchise);
+
+
+
 }

@@ -8,11 +8,11 @@ import vehicules.VehiculeLuxe;
 
 public class TestVehicules {
     public static void main(String[] args) {
-        Vehicule v1 = new Vehicule();
+        Vehicule v1 = new Voiture("AB-123-CD", "Renault", "Clio", 35.0, 5, "Essence", false);
         v1.afficherInfos();
-        Vehicule v2 = new Vehicule("imm", "mr", "md", 1.0);
+        Vehicule v2 = new Moto("XX-111-RR", "BMW", "S100RR", 40.0, 1000);
         v2.afficherInfos();
-        Vehicule v3 = new Vehicule(v1);
+        Vehicule v3 = new Voiture("AB-123-CD", "Renault", "Mégane", 50.0, 5, "Essence", true);
         v3.afficherInfos();
         v1.rouler(250);
         System.out.println("Après 250km:");
