@@ -14,4 +14,15 @@ public class AgenceLocation {
     private int nbVehicules, nbClients, nbContrats;
 
 
+    public AgenceLocation(int capV, int capC, int capCo){
+        capC = nbClients;
+        capV= nbVehicules;
+        capCo = nbContrats;
+
+
+
+
+    }
+
+
 }
