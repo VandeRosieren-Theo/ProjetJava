@@ -1,3 +1,12 @@
+
+/**
+ * Classe abstraite racine de la hiérarchie des véhicules de l'agence.
+ * Elle porte les données communes (immatriculation, marque, modèle, kilométrage,
+ * tarif journalier, état) et implémente {@link Assurable} et {@link Reservable}.
+ * Deux véhicules sont égaux s'ils ont la même immatriculation.
+ *
+ */
+
 package vehicules;
 
 import interfaces.Assurable;
@@ -21,6 +30,8 @@ public abstract class Vehicule implements Assurable, Reservable {
     protected static int compteurVehicules;
     public static final String DEVISE = "EUR";
 
+
+    /** Constructeur par défaut : valeurs "N/A", kilométrage et tarif à 0, état DISPONIBLE. */
     public Vehicule() {
         immatriculation = "N/A";
         marque = "N/A";
@@ -33,6 +44,15 @@ public abstract class Vehicule implements Assurable, Reservable {
         System.out.println("Constructeur par défaut appelé");
     }
 
+
+    /**
+     * Constructeur d'initialisation.
+     *
+     * @param immat immatriculation (identifiant unique du véhicule)
+     * @param marque marque du véhicule
+     * @param modele modèle du véhicule
+     * @param tarif tarif journalier en euros
+     */
     public Vehicule(String immat, String marque, String modele, double tarif) {
         immatriculation = immat;
         this.marque = marque;
@@ -40,10 +60,17 @@ public abstract class Vehicule implements Assurable, Reservable {
         tarifJournalier = tarif;
         this.franchise=franchise;
         this.assure = false;
+        this.etat = EtatVehicule.DISPONIBLE;
         compteurVehicules++;
         System.out.println("Constructeur d'initialisation appelé");
     }
 
+
+    /**
+     * Constructeur de copie.
+     *
+     * @param v le véhicule à copier
+     */
     public Vehicule(Vehicule v) {
         immatriculation = v.immatriculation;
         marque = v.marque;
@@ -57,10 +84,17 @@ public abstract class Vehicule implements Assurable, Reservable {
         System.out.println("Constructeur de copie appelé");
     }
 
+    /**
+     * Ajoute des kilomètres au compteur.
+     *
+     * @param km nombre de kilomètres parcourus
+     */
     public void rouler(int km) {
         kilometrage += km;
     }
 
+
+    /** Affiche les informations du véhicule sur la console. */
     public void afficherInfos() {
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", etat=" + etat + "}");
     }
@@ -77,10 +111,22 @@ public abstract class Vehicule implements Assurable, Reservable {
     public void setMarque(String marque) {this.marque = marque;}
     public void setModele(String modele) {this.modele = modele;}
     public void setEtat(EtatVehicule etat) {this.etat = etat;}
+
+    /**
+     * Modifie le kilométrage. Une valeur négative est ignorée avec un message d'erreur.
+     *
+     * @param km nouveau kilométrage (positif ou nul)
+     */
     public void setKilometrage(int km) {
         if (km >= 0) kilometrage = km;
         else System.out.println("Err: kilometrage négatif");
     }
+
+    /**
+     * Modifie le tarif journalier. Une valeur négative est ignorée avec un message d'erreur.
+     *
+     * @param tarif nouveau tarif en euros (positif ou nul)
+     */
     public void setTarifJournalier(double tarif) {
         if (tarif < 0) System.out.println("Err: tarif négatif");
         else tarifJournalier = tarif;
@@ -105,12 +151,28 @@ public abstract class Vehicule implements Assurable, Reservable {
         return Objects.hash(immatriculation);
     }
 
-
-
+    /**
+     * Calcule le tarif de location selon la catégorie du véhicule.
+     *
+     * @param nbJours nombre de jours de location (doit être positif)
+     * @return le montant de la location en euros, avant remise client
+     */
     public abstract double calculerTarifLocation(int nbJours);
 
+
+    /**
+     * Retourne le nom de la catégorie du véhicule.
+     *
+     * @return la catégorie (ex. "Voiture", "Moto")
+     */
     public abstract String getCategorie();
 
+
+    /**
+     * Affiche une ligne de log uniforme sur la console.
+     *
+     * @param action description de l'opération à journaliser
+     */
     protected void journaliser(String action){
         System.out.println("[LOG] catégorie immatriculation : " + action);
     }

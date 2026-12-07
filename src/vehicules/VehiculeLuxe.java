@@ -1,3 +1,9 @@
+/**
+ * Voiture haut de gamme, éventuellement avec chauffeur. Hérite de {@link Voiture}.
+ * Tarif : tarif Voiture (remise de 10 % incluse dès 7 jours) x 1,5, puis + 80 EUR
+ * par jour si le chauffeur est inclus.
+ */
+
 package vehicules;
 
 public class VehiculeLuxe extends Voiture {
@@ -5,6 +11,7 @@ public class VehiculeLuxe extends Voiture {
     private boolean chauffeurInclus;
     private String[] options;
 
+    /**Constructeur d'initialisation.*/
     public VehiculeLuxe(String immat, String marque, String modele, double tarif, int places, String carburant, boolean auto, boolean chauffeur, String[] options) {
         super(immat, marque, modele, tarif, places, carburant, auto);
         chauffeurInclus = chauffeur;
@@ -14,7 +21,7 @@ public class VehiculeLuxe extends Voiture {
 
     @Override
     public String getCategorie() {
-        return "Utilitaire";
+        return "Luxe";
     }
 
     @Override

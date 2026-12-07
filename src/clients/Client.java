@@ -1,6 +1,13 @@
+/**
+ * Client de l'agence de location. Deux clients sont égaux s'ils ont le même
+ * numéro de permis. Classe mère de {@link Particulier} et {@link Entreprise}.
+ */
+
 package clients;
 
 import java.util.Objects;
+
+
 
 public class Client {
 
@@ -14,7 +21,7 @@ public class Client {
 
 
 
-
+    /** Constructeur par défaut : chaînes à "N/A", année de naissance 2000. */
     public Client(){
 
         System.out.println("Constructeur par défaut");
@@ -27,7 +34,7 @@ public class Client {
 
     }
 
-
+    /**Constructeur d'initialisation.*/
     public Client (String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance){
 
         System.out.println("Constructeur par d'initilisation");
@@ -39,8 +46,8 @@ public class Client {
         compteurClients++;
     }
 
+    /**Constructeur de copie.*/
     public Client( Client c){
-
 
         System.out.println("Constructeur de copie,");
         this.nom=c.nom;
@@ -51,11 +58,17 @@ public class Client {
         compteurClients++;
     }
 
+    /**
+     * Calcule l'âge du client.
+     * @param anneeCourante l'année en cours
+     * @return anneeCourante - anneeNaissance
+     */
     public int calculerAge(int anneeCourante){
 
         return anneeCourante-anneeNaissance;
     }
 
+    /** Affiche les informations du client sur la console. */
     public void afficherInfos(){
         System.out.println("nom = " + this.nom + ", nom = " + this.prenom + ", numeroPermis = " + numeroPermis + ", telephone = " + telephone + ", annee naissance = " + anneeNaissance + ", age =" + calculerAge(2026));
     }

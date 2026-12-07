@@ -1,3 +1,8 @@
+/**
+ * Moto de l'agence. Tarif : tarif x nbJours, sans remise.
+ * Implémente {@link Maintenable}.
+ */
+
 package vehicules;
 
 import interfaces.Maintenable;
@@ -6,11 +11,16 @@ public class Moto extends Vehicule implements Maintenable {
 
     private int cylindree;
 
+    /**Constructeur d'initialisation.*/
     public Moto(String immat, String marque, String modele, double tarif, int cylindree) {
         super(immat, marque, modele, tarif);
         this.cylindree = cylindree;
     }
 
+    /**
+     * Indique si le permis A2 ou A est requis.
+     * @return true si la cylindrée est strictement supérieure à 125 cm3
+     */
     public boolean necessitePermisA2OuA() {
         return cylindree > 125;
     }

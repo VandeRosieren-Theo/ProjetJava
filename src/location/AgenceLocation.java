@@ -6,6 +6,10 @@ import interfaces.Maintenable;
 import vehicules.*;
 
 
+/**
+ * Classe de gestion centrale de l'agence : elle gère les collections de véhicules,
+ * de clients et de contrats (tableaux à capacité fixe) et expose les opérations métier.
+ */
 public class AgenceLocation {
 
 
@@ -15,12 +19,14 @@ public class AgenceLocation {
     private ContratLocation[] contrats;
     private int nbVehicules, nbClients, nbContrats;
 
-
+    /**Crée une agence vide.*/
     public AgenceLocation(int capV, int capC, int capCo){
         flotte = new Vehicule[capV];
         clients = new Client[capC];
         contrats = new ContratLocation[capCo];
     }
+
+    /**Ajoute un véhicule à la flotte.*/
 
     public boolean ajouterVehicule(Vehicule v) {
         if (v == null || nbVehicules == flotte.length) return false;
@@ -31,6 +37,7 @@ public class AgenceLocation {
         return true;
     }
 
+    /**Ajoute un client.*/
     public boolean ajouterClient(Client c) {
         if (c == null || nbClients == clients.length) return false;
         for (int i = 0; i < nbClients; i++) {
@@ -40,6 +47,7 @@ public class AgenceLocation {
         return true;
     }
 
+/**Recherche un véhicule par son immatriculation.*/
     public Vehicule rechercherParImmatriculation(String immat) {
         for (int i = 0; i < nbVehicules; i++) {
             if (flotte[i].getImmatriculation().equalsIgnoreCase(immat)) return flotte[i];
@@ -47,6 +55,7 @@ public class AgenceLocation {
         return null;
     }
 
+/**Recherche un client par son numéro de permis.*/
     public Client rechercherClientParPermis(String numeroPermis) {
         for (int i = 0; i < nbClients; i++) {
             if (clients[i].getNumeroPermis().equalsIgnoreCase(numeroPermis)) return clients[i];
@@ -54,6 +63,7 @@ public class AgenceLocation {
         return null;
     }
 
+/**Crée et enregistre un contrat de location. Refuse la location si le véhiculen'est pas disponible.*/
     public ContratLocation louerVehicule(Client c, Vehicule v, int dateDebut, int duree) {
         if (c == null || v == null) return null;
         if (!v.estDisponiblePourReservation()) {
@@ -69,6 +79,7 @@ public class AgenceLocation {
         return contrat;
     }
 
+/**Retourne un véhicule : clôture son contrat en cours.*/
     public boolean retournerVehicule(String immat) {
         for (int i = 0; i < nbContrats; i++) {
             ContratLocation ct = contrats[i];
@@ -80,6 +91,7 @@ public class AgenceLocation {
         return false;
     }
 
+    /** Affiche le chiffre d'affaires, le taux d'occupation et le nombre de véhicules à réviser. */
     public void afficherStatistiques() {
         double ca = 0.0;
         for (int i = 0; i < nbContrats; i++) {
@@ -96,24 +108,25 @@ public class AgenceLocation {
         System.out.println("Véhicules à réviser : " + aReviser);
     }
 
+    /** Affiche tous les véhicules de la flotte . */
     public void afficherFlotte() {
         for (int i = 0; i < nbVehicules; i++) {
             System.out.println(flotte[i]);
         }
     }
-
+    /** Affiche les véhicules à l'état DISPONIBLE. */
     public void afficherVehiculesDisponibles() {
         for (int i = 0; i < nbVehicules; i++) {
             if (flotte[i].isDisponible()) System.out.println(flotte[i]);
         }
     }
-
+    /** Affiche les véhicules maintenables dont l'entretien est nécessaire. */
     public void afficherVehiculesAEntretenir() {
         for (int i = 0; i < nbVehicules; i++) {
             if (flotte[i] instanceof Maintenable && ((Maintenable) flotte[i]).necessiteEntretien()) System.out.println(flotte[i]);
         }
     }
-
+    /** Compte et affiche le nombre de véhicules par catégorie . */
     public void compterVehiculesParCategorie() {
         int voitures = 0, motos = 0, utilitaire = 0, luxe = 0;
         for (int i = 0; i < nbVehicules; i++) {
@@ -133,6 +146,7 @@ public class AgenceLocation {
         System.out.println("Utilitaires: " + utilitaire);
     }
 
+    /** Affiche les véhicules regroupés par catégorie. */
     public void afficherCatalogueParCategorie() {
         for (int i = 0; i < nbVehicules; i++) {
             String cat = flotte[i].getCategorie();
@@ -151,6 +165,7 @@ public class AgenceLocation {
         }
     }
 
+/**Affiche l'historique des contrats d'un client.*/
     public void afficherHistoriqueClient(String numeroPermis) {
         boolean trouve = false;
         for (int i = 0; i < nbContrats; i++) {
@@ -164,6 +179,7 @@ public class AgenceLocation {
         }
     }
 
+/**Effectue l'entretien d'un véhicule s'il est maintenable.*/
     public boolean effectuerEntretien(String immat) {
         Vehicule v = rechercherParImmatriculation(immat);
         if (v instanceof Maintenable) {

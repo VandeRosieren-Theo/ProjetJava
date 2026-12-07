@@ -1,3 +1,8 @@
+/**
+ * Voiture de l'agence. Tarif : tarif x nbJours, avec -10 % à partir de 7 jours.
+ * Implémente {@link Maintenable}.
+ */
+
 package vehicules;
 
 import interfaces.Maintenable;
@@ -8,6 +13,7 @@ public class Voiture extends Vehicule implements Maintenable {
     private String typeCarburant;
     private boolean boiteAutomatique;
 
+    /** Constructeur d'initialisation.*/
     public Voiture(String immat, String marque, String modele, double tarif, int places, String carburant, boolean auto) {
         super(immat, marque, modele, tarif);
         nombrePlaces = places;
@@ -17,9 +23,7 @@ public class Voiture extends Vehicule implements Maintenable {
 
     @Override
     public String toString() {
-        super.toString();
-        return String.format("%d places %s %s boite automatique",
-                nombrePlaces, typeCarburant, boiteAutomatique ? "avec" : "sans");
+        return super.toString() + " - " + nombrePlaces + " places " + typeCarburant + ", boîte automatique : " + (boiteAutomatique ? "oui" : "non");
     }
 
 

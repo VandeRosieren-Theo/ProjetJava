@@ -1,3 +1,9 @@
+/**
+ * Véhicule utilitaire de l'agence. Tarif : tarif x nbJours + 20 EUR de frais fixes.
+ * Implémente {@link Maintenable}.
+ */
+
+
 package vehicules;
 
 import interfaces.Maintenable;
@@ -7,12 +13,20 @@ public class Utilitaire extends Vehicule implements Maintenable {
     private double volumeChargement;
     private double capaciteCharge;
 
+
+    /** Constructeur d'initialisation*/
     public Utilitaire(String immat, String marque, String modele, double tarif, double volume, double capacite) {
         super(immat, marque, modele, tarif);
         volumeChargement = volume;
         capaciteCharge = capacite;
     }
 
+    /**
+     * Indique si l'utilitaire peut transporter une charge donnée.
+     *
+     * @param poidsKg poids de la charge en kg
+     * @return true si le poids est inférieur ou égal à la capacité de charge
+     */
     public boolean peutTransporter(double poidsKg) {
         return poidsKg <= capaciteCharge;
     }
