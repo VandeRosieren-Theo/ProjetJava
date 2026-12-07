@@ -43,4 +43,8 @@ public class ContratLocation {
         return vehicule.calculerTarifLocation(nbJours) * (1 - client.calculerRemise());
     }
     */
+
+    public Client getClient() {return client;}
+    public Vehicule getVehicule() {return vehicule;}
+    public boolean isCloture() {return cloture;}
 }

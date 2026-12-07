@@ -1,7 +1,9 @@
 package location;
 
 import clients.Client;
-import vehicules.Vehicule;
+import com.sun.tools.javac.Main;
+import interfaces.Maintenable;
+import vehicules.*;
 
 
 public class AgenceLocation {
@@ -15,14 +17,159 @@ public class AgenceLocation {
 
 
     public AgenceLocation(int capV, int capC, int capCo){
-        capC = nbClients;
-        capV= nbVehicules;
-        capCo = nbContrats;
-
-
-
-
+        flotte = new Vehicule[capV];
+        clients = new Client[capC];
+        contrats = new ContratLocation[capCo];
     }
 
+    public boolean ajouterVehicule(Vehicule v) {
+        if (v == null || nbVehicules == flotte.length) return false;
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i].equals(v)) return false;
+        }
+        flotte[nbVehicules++] = v;
+        return true;
+    }
 
+    public boolean ajouterClient(Client c) {
+        if (c == null || nbClients == clients.length) return false;
+        for (int i = 0; i < nbClients; i++) {
+            if (clients[i].equals(c)) return false;
+        }
+        clients[nbClients++] = c;
+        return true;
+    }
+
+    public Vehicule rechercherParImmatriculation(String immat) {
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i].getImmatriculation().equalsIgnoreCase(immat)) return flotte[i];
+        }
+        return null;
+    }
+
+    public Client rechercherClientParPermis(String numeroPermis) {
+        for (int i = 0; i < nbClients; i++) {
+            if (clients[i].getNumeroPermis().equalsIgnoreCase(numeroPermis)) return clients[i];
+        }
+        return null;
+    }
+
+    public ContratLocation louerVehicule(Client c, Vehicule v, int dateDebut, int duree) {
+        if (c == null || v == null) return null;
+        if (!v.estDisponiblePourReservation()) {
+            System.out.println("refusé: véhicule pas disponible");
+            return  null;
+        }
+        if (nbContrats == contrats.length) {
+            System.out.println("refusé: tableau de contrat plein");
+            return null;
+        }
+        ContratLocation contrat = new ContratLocation(c, v, dateDebut, duree);
+        contrats[nbContrats++] = contrat;
+        return contrat;
+    }
+
+    public boolean retournerVehicule(String immat) {
+        for (int i = 0; i < nbContrats; i++) {
+            ContratLocation ct = contrats[i];
+            if (!ct.isCloture() && ct.getVehicule().getImmatriculation().equalsIgnoreCase(immat)) {
+                ct.cloturerContrat();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void afficherStatistiques() {
+        double ca = 0.0;
+        for (int i = 0; i < nbContrats; i++) {
+            if (contrats[i].isCloture()) ca += contrats[i].calculerMontantTotal();
+        }
+        int loues = 0, aReviser = 0;
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i].getEtat() == EtatVehicule.LOUE) loues++;
+            if (flotte[i] instanceof Maintenable && ((Maintenable) flotte[i]).necessiteEntretien()) aReviser++;
+        }
+        double taux = nbVehicules == 0 ? 0 : 100.0 * loues / nbVehicules;
+        System.out.printf("CA : %.2f %s%n", ca, Vehicule.DEVISE);
+        System.out.printf("Taux d'occupation : %.1f %%%n", taux);
+        System.out.println("Véhicules à réviser : " + aReviser);
+    }
+
+    public void afficherFlotte() {
+        for (int i = 0; i < nbVehicules; i++) {
+            System.out.println(flotte[i]);
+        }
+    }
+
+    public void afficherVehiculesDisponibles() {
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i].isDisponible()) System.out.println(flotte[i]);
+        }
+    }
+
+    public void afficherVehiculesAEntretenir() {
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i] instanceof Maintenable && ((Maintenable) flotte[i]).necessiteEntretien()) System.out.println(flotte[i]);
+        }
+    }
+
+    public void compterVehiculesParCategorie() {
+        int voitures = 0, motos = 0, utilitaire = 0, luxe = 0;
+        for (int i = 0; i < nbVehicules; i++) {
+            if (flotte[i] instanceof VehiculeLuxe) {
+                luxe++;
+            } else if (flotte[i] instanceof Voiture) {
+                voitures++;
+            } else if (flotte[i] instanceof Moto) {
+                motos++;
+            } else if (flotte[i] instanceof Utilitaire) {
+                utilitaire++;
+            }
+        }
+        System.out.println("Voitures: " + voitures);
+        System.out.println("Vehicules de luxe: " + luxe);
+        System.out.println("Motos: " + motos);
+        System.out.println("Utilitaires: " + utilitaire);
+    }
+
+    public void afficherCatalogueParCategorie() {
+        for (int i = 0; i < nbVehicules; i++) {
+            String cat = flotte[i].getCategorie();
+            boolean traitee = false;
+            for (int j = 0; j < i; j++) {
+                if (flotte[j].getCategorie().equals(cat)) {
+                    traitee = true;
+                    break;
+                }
+            }
+            if (traitee) continue;
+            System.out.println("=== " + cat + " ===");
+            for (int k = 0; k < nbVehicules; k++) {
+                if (flotte[k].getCategorie().equals(cat)) System.out.println(flotte[k]);
+            }
+        }
+    }
+
+    public void afficherHistoriqueClient(String numeroPermis) {
+        boolean trouve = false;
+        for (int i = 0; i < nbContrats; i++) {
+            if (contrats[i].getClient().getNumeroPermis().equalsIgnoreCase(numeroPermis)) {
+                System.out.println(contrats[i]);
+                trouve = true;
+            }
+        }
+        if (!trouve) {
+            System.out.println("Aucun contrat pour ce numéro de permis.");
+        }
+    }
+
+    public boolean effectuerEntretien(String immat) {
+        Vehicule v = rechercherParImmatriculation(immat);
+        if (v instanceof Maintenable) {
+            ((Maintenable) v).effectuerEntretien();
+            return true;
+        }
+        return false;
+    }
 }

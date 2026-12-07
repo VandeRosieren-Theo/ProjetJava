@@ -70,6 +70,7 @@ public abstract class Vehicule implements Assurable, Reservable {
     public String getModele() {return modele;}
     public int getKilometrage() {return kilometrage;}
     public double getTarifJournalier() {return tarifJournalier;}
+    public EtatVehicule getEtat() {return etat;}
     public boolean isDisponible() {return etat == EtatVehicule.DISPONIBLE;}
     public static int getCompteurVehicules() {return compteurVehicules;}
 
